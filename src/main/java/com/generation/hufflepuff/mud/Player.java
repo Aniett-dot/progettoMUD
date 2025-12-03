@@ -12,7 +12,26 @@ public class Player extends Entity {
 
     //metodo changeRoom
     public void changeRoom(String direction){
-        currentRoom = currentRoom.adjacentRooms.get(direction);
+        if(currentRoom.adjacentRooms.containsKey(direction)){ // controlla se la stringa è presente in adjacementRooms
+
+            currentRoom = currentRoom.adjacentRooms.get(direction);
+            currentRoom.enterRoom();
+            InputHandler.selectPlayerAction(InputHandler.readInput());
+
+        }else{
+
+            System.out.println("Non puoi andare da quella parte");
+            InputHandler.selectPlayerAction(InputHandler.readInput());
+
+        }
+
     }
 
+    public Room getCurrentRoom() {
+        return this.currentRoom;
+    }
+
+    public void setCurrentRoom(Room currentRoom) {
+        this.currentRoom = currentRoom;
+    }
 }

@@ -6,20 +6,18 @@ import java.util.HashMap;
 public class Room {
     protected int id;
     protected String name, description;
-    protected ArrayList<Entity> roomEntities=new ArrayList<Entity>();
-    protected ArrayList<Item> roomItems=new ArrayList<Item>();
-    protected HashMap<String, Room> exits=new HashMap<String, Room>();
+    protected ArrayList<Entity> roomEntities = new ArrayList<Entity>();
+    protected ArrayList<Item> roomItems = new ArrayList<Item>();
+    protected HashMap<String, Room> adjacentRooms = new HashMap<String, Room>();
 
     public Room(int id, String name, String description, HashMap<String, Room> exits) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.exits = exits;
+        this.adjacentRooms = exits;
     }
 
-    public Room(){}
-
-
+    public Room() {}
 
     public int getId() {
         return id;
@@ -38,10 +36,10 @@ public class Room {
     }
 
     public HashMap<String, Room> getExits() {
-        return exits;
+        return adjacentRooms;
     }
 
     public void setExits(HashMap<String, Room> exits) {
-        this.exits = exits;
+        this.adjacentRooms = exits;
     }
 }

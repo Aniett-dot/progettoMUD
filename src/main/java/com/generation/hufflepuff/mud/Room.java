@@ -10,11 +10,17 @@ public class Room {
     protected ArrayList<Item> roomItems = new ArrayList<Item>();
     protected HashMap<String, Room> adjacentRooms = new HashMap<String, Room>();
 
-    public Room(int id, String name, String description, HashMap<String, Room> exits) {
+    public void enterRoom(){
+
+        System.out.println(this.description);
+
+    }
+
+    public Room(int id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.adjacentRooms = exits;
+
     }
 
     public Room() {}

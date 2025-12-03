@@ -8,13 +8,11 @@ public class Player extends Entity {
 
     public Player(String description, String name, int hp) {
         super(description, name, hp);
-        //da mettere le altre variabili
     }
 
     //metodo changeRoom
     public void changeRoom(String direction){
         currentRoom = currentRoom.adjacentRooms.get(direction);
-        //sposta nella stanza nella direzione inserita
     }
 
 }

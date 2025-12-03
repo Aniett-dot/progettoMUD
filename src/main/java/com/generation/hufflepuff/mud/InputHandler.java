@@ -24,5 +24,6 @@ public class InputHandler {
                 p.changeRoom(splitInput[1].toUpperCase());
         }
 
+
     }
 }

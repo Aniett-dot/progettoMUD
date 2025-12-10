@@ -4,12 +4,21 @@ public class Item {
     protected String name, description;
     //consumabili, equipaggiamento
     protected int moneyValue;
+    protected int weight;
 
-    public Item(String name, String description, int moneyValue){
+    public Item(String name, String description, int moneyValue, int weight){
         this.name = name;
         this.description = description;
         this.moneyValue = moneyValue;
+        this.weight=weight;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
     //metodo drop, take
 }

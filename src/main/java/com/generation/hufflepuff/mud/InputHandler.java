@@ -20,6 +20,18 @@ public class InputHandler {
         switch (splitInput[0].toUpperCase()){
             case "M":
                 p.changeRoom(splitInput[1].toUpperCase());
+                break;
+            case "P":
+                if (p.pickObject(splitInput[1].toUpperCase())) {
+                    IO.println("Hai raccolto " + splitInput[1].toLowerCase());
+                } else {
+                    IO.println("Non hai potuto raccogliere " + splitInput[1].toLowerCase());
+                }
+                break;
+            case "INVENTORY":
+                IO.println(p.inventory.toString());
+                break;
         }
+        selectPlayerAction(readInput());
     }
 }

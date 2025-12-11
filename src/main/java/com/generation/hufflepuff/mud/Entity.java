@@ -21,8 +21,7 @@ public class Entity {
         if (oi.isEmpty()) {
             return false;
         }
-        boolean added = inventory.addItem(oi.get());
-        return added;
+        return inventory.addItem(oi.get());
     }
     //metodo death (skill?)
     //npc drop, interact

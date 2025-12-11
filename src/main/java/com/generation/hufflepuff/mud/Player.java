@@ -61,4 +61,21 @@ public class Player extends Entity {
     public void setCurrentRoom(Room currentRoom) {
         this.currentRoom = currentRoom;
     }
+
+    public void setCons(int cons) {
+        this.cons = cons;
+    }
+
+    public void setStr(int str) {
+        this.str = str;
+    }
+
+    public void setDex(int dex) {
+        this.dex = dex;
+    }
+
+    public void setSpd(int spd) {
+        this.spd = spd;
+    }
+
 }

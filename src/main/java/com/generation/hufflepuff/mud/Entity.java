@@ -25,4 +25,17 @@ public class Entity {
     }
     //metodo death (skill?)
     //npc drop, interact
+
+
+    public void setHp(int hp) {
+        this.hp = hp;
+    }
+
+    public void setAtk(int atk) {
+        this.atk = atk;
+    }
+
+    public void setDef(int def) {
+        this.def = def;
+    }
 }

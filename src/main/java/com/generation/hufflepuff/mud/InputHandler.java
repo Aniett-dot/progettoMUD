@@ -15,6 +15,11 @@ public class InputHandler {
         return scanner.nextLine();
     }
 
+    public static String readInput(String message){
+        System.out.print(message);
+        return scanner.nextLine();
+    }
+
     public static void selectPlayerAction(String input){
         String[] splitInput = input.split(" ");
         switch (splitInput[0].toUpperCase()){
@@ -22,7 +27,7 @@ public class InputHandler {
                 p.changeRoom(splitInput[1].toUpperCase());
                 break;
             case "P":
-                if (p.pickObject(splitInput[1].toUpperCase())) {
+                if (p.pickObject(splitInput[1])) {
                     IO.println("Hai raccolto " + splitInput[1].toLowerCase());
                 } else {
                     IO.println("Non hai potuto raccogliere " + splitInput[1].toLowerCase());

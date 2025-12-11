@@ -6,11 +6,11 @@ public class Item {
     protected int moneyValue;
     protected int weight;
 
-    public Item(String name, String description, int moneyValue, int weight){
+    public Item(String name, String description, int moneyValue, int weight) {
         this.name = name;
         this.description = description;
         this.moneyValue = moneyValue;
-        this.weight=weight;
+        this.weight = weight;
     }
 
     public String getName() {

@@ -4,25 +4,20 @@ public class Player extends Entity {
     protected int cons, str, dex, spd;
     protected int money;
     protected Weapon equippedWeapon;
-    protected Room currentRoom;
 
-    public Player(String description, String name, int hp) {
-        super(description, name, hp);
+    public Player(String description, String name, int hp, Room currentRoom) {
+        super(description, name, hp, currentRoom);
     }
 
     //metodo changeRoom
-    public void changeRoom(String direction){
-        if(currentRoom.adjacentRooms.containsKey(direction)){ // controlla se la stringa è presente in adjacementRooms
-
+    public void changeRoom(String direction) {
+        if (currentRoom.adjacentRooms.containsKey(direction)) { // controlla se la stringa è presente in adjacementRooms
             currentRoom = currentRoom.adjacentRooms.get(direction);
             currentRoom.enterRoom();
             InputHandler.selectPlayerAction(InputHandler.readInput());
-
-        }else{
-
+        } else {
             System.out.println("Non puoi andare da quella parte");
             InputHandler.selectPlayerAction(InputHandler.readInput());
-
         }
 
     }

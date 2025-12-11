@@ -12,7 +12,7 @@ public class Room {
     protected HashMap<String, Room> adjacentRooms = new HashMap<String, Room>();
     protected Inventory inventory = new StandardInventory();
 
-    public void enterRoom(){
+    public void enterRoom() {
 
         System.out.println(this.description);
 
@@ -24,11 +24,13 @@ public class Room {
         this.description = description;
 
     }
-    public Optional<Item> removeItem(String name){
+
+    public Optional<Item> removeItem(String name) {
         return this.inventory.removeItem(name);
     }
 
-    public Room() {}
+    public Room() {
+    }
 
     public int getId() {
         return id;

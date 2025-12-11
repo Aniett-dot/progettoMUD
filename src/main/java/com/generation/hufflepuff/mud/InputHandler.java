@@ -7,7 +7,7 @@ public class InputHandler {
     static Scanner scanner = new Scanner(System.in);
 
     public InputHandler(Player p){
-        this.p = p;
+        InputHandler.p = p;
     }
 
     public static String readInput(){
@@ -21,7 +21,5 @@ public class InputHandler {
             case "M":
                 p.changeRoom(splitInput[1].toUpperCase());
         }
-
-
     }
 }

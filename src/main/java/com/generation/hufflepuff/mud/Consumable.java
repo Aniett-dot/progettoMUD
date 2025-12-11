@@ -1,11 +1,11 @@
 package com.generation.hufflepuff.mud;
 
 public class Consumable extends Item {
-    protected int amountInInventory; //cambia tra cibo e pozioni, non nel costruttore perché dovrei inizializzarlo
-    public Consumable(String name, String description, int moneyValue) {
-        super(name, description, moneyValue);
-    }
+    protected int amountInInventory;
 
+    public Consumable(String name, String description, int moneyValue, int weight) {
+        super(name, description, moneyValue, weight);
+    }
     //cibi, pozioni per buff
     //metodo use
 }

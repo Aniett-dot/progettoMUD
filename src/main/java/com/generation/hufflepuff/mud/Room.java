@@ -2,6 +2,7 @@ package com.generation.hufflepuff.mud;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Optional;
 
 public class Room {
     protected int id;
@@ -9,8 +10,9 @@ public class Room {
     protected ArrayList<Entity> roomEntities = new ArrayList<Entity>();
     protected ArrayList<Item> roomItems = new ArrayList<Item>();
     protected HashMap<String, Room> adjacentRooms = new HashMap<String, Room>();
+    protected Inventory inventory = new StandardInventory();
 
-    public void enterRoom(){
+    public void enterRoom() {
 
         System.out.println(this.description);
 
@@ -23,7 +25,12 @@ public class Room {
 
     }
 
-    public Room() {}
+    public Optional<Item> removeItem(String name) {
+        return this.inventory.removeItem(name);
+    }
+
+    public Room() {
+    }
 
     public int getId() {
         return id;

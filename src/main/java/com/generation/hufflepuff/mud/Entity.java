@@ -1,21 +1,29 @@
 package com.generation.hufflepuff.mud;
 
-import java.util.ArrayList;
+import java.util.Optional;
 
 public class Entity {
     protected String name, description;
-    protected int hp, atk, def; //stats basiche, anche dei nemici
-    protected ArrayList<Item> inventory = new ArrayList<Item>();
+    protected int hp, atk, def;
+    protected Inventory inventory;
+    protected Room currentRoom;
 
-    public Entity(String description, String name, int hp) {
+    public Entity(String description, String name, int hp, Room currentRoom) {
         this.description = description;
         this.name = name;
         this.hp = hp;
-        //atk e def non servono agli npc quindi non li metto nel costruttore
-        //inventory non è da passare anche alle altre entità perché sennò dovrei inizializzarla
-        //e passare i valori all'interno
+        this.inventory = new StandardInventory();
+        this.currentRoom = currentRoom;
     }
 
+    public boolean pickObject(String name) {
+        Optional<Item> oi = currentRoom.removeItem(name);
+        if (oi.isEmpty()) {
+            return false;
+        }
+        boolean added = inventory.addItem(oi.get());
+        return added;
+    }
     //metodo death (skill?)
     //npc drop, interact
 }

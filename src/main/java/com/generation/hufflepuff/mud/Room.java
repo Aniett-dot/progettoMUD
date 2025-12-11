@@ -1,28 +1,38 @@
 package com.generation.hufflepuff.mud;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Optional;
 
 public class Room {
     protected int id;
     protected String name, description;
     protected ArrayList<Entity> roomEntities = new ArrayList<Entity>();
-    protected ArrayList<Item> roomItems = new ArrayList<Item>();
-    protected HashMap<String, Room> adjacentRooms = new HashMap<String, Room>();
-    protected Inventory inventory = new StandardInventory();
+    protected StandardInventory inventory = new StandardInventory();
+    protected Point coordinates;
 
     public void enterRoom() {
-
         System.out.println(this.description);
-
+        if (!inventory.getITEMS_MAP().isEmpty()) {
+            IO.println(inventory.toString());
+        }
     }
 
-    public Room(int id, String name, String description) {
+    public Room(int id, String name, String description, Point coordinates) {
         this.id = id;
         this.name = name;
         this.description = description;
+        this.coordinates = coordinates;
+        inventory.setMaxWeight(999);
+    }
 
+    public Room(int id, String name, String description, Point coordinates, List<Item> items) {
+        this(id, name, description, coordinates);
+        for (Item i : items) {
+            inventory.addItem(i);
+        }
     }
 
     public Optional<Item> removeItem(String name) {
@@ -48,11 +58,7 @@ public class Room {
         this.description = description;
     }
 
-    public HashMap<String, Room> getExits() {
-        return adjacentRooms;
-    }
-
-    public void setExits(HashMap<String, Room> exits) {
-        this.adjacentRooms = exits;
+    public Point getCoordinates() {
+        return coordinates;
     }
 }

@@ -18,6 +18,13 @@ public class Entity implements Fightable{
         this.currentRoom = currentRoom;
     }
 
+    public Entity(String description, String name, int hp) {
+        this.description = description;
+        this.name = name;
+        this.hp = hp;
+        this.inventory = new StandardInventory();
+    }
+
     public boolean pickObject(String name) {
         Optional<Item> oi = currentRoom.removeItem(name);
         if (oi.isEmpty()) {

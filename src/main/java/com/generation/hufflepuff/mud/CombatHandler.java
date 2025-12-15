@@ -2,7 +2,7 @@ package com.generation.hufflepuff.mud;
 
 public class CombatHandler {
 
-    public void fight(Player p, Enemy e) throws InterruptedException {
+    public static void fight(Player p, Enemy e) throws InterruptedException {
         int playerAttackPower = p.getAtk() + p.getEquippedWeapon().getDamage();
 
         if(p.getSpd() >= e.getSpd()){

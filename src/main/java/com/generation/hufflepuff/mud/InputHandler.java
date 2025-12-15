@@ -20,7 +20,7 @@ public class InputHandler {
         return scanner.nextLine();
     }
 
-    public static void selectPlayerAction(String input){
+    public static void selectPlayerAction(String input) throws InterruptedException {
         String[] splitInput = input.split(" ");
         switch (splitInput[0].toUpperCase()){
             case "M":
@@ -47,6 +47,7 @@ public class InputHandler {
             case"INFO":
                 System.out.println(p);
                 break;
+
         }
         selectPlayerAction(readInput());
     }

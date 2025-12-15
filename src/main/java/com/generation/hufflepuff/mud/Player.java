@@ -22,7 +22,7 @@ public class Player extends Entity {
 
 
     //metodo changeRoom
-    public void changeRoom(String direction) {
+    public void changeRoom(String direction) throws InterruptedException {
         switch (direction) {
             case "NORTH":
                 tryMovingToCoordinates(0, 1);
@@ -47,11 +47,11 @@ public class Player extends Entity {
         return new Point(currentRoom.getCoordinates().x + x, currentRoom.getCoordinates().y + y);
     }
 
-    public void tryMovingToCoordinates(int x, int y) {
+    public void tryMovingToCoordinates(int x, int y) throws InterruptedException {
         Point northCoordinates = findNewCoordinates(x, y);
         if (worldMap.roomsMap.containsKey(northCoordinates)) {
             currentRoom = worldMap.roomsMap.get(northCoordinates);
-            currentRoom.enterRoom();
+            currentRoom.enterRoom(this);
             InputHandler.selectPlayerAction(InputHandler.readInput());
         } else {
             IO.println("Non puoi andare da quella parte!");

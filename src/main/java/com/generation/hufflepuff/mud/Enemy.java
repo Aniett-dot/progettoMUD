@@ -13,6 +13,13 @@ public class Enemy extends Entity {
         this.spd = spd;
     }
 
+    public Enemy(String description, String name, int hp, int atk, int def, int spd) {
+        super(description, name, hp);
+        this.atk= atk;
+        this.def = def;
+        this.spd = spd;
+    }
+
     public int getSpd() {
         return spd;
     }

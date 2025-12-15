@@ -10,6 +10,10 @@ public class Weapon extends Item implements Equipable  {
 
     }
 
+    public int getDamage() {
+        return damage;
+    }
+
     @Override
     public void equip(Player p) {
         p.setEquippedWeapon(this);

@@ -112,4 +112,13 @@ public class Player extends Entity {
     public StandardInventory getStandardInventory() {
         return standardInventory;
     }
+
+    public int getSpd() {
+        return spd;
+    }
+
+    @Override
+    public void flee() {
+
+    }
 }

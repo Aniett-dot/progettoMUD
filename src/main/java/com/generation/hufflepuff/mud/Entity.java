@@ -1,12 +1,14 @@
 package com.generation.hufflepuff.mud;
 
 import java.util.Optional;
+import java.util.Random;
 
-public class Entity {
+public class Entity implements Fightable{
     protected String name, description;
     protected int hp, atk, def;
     protected Inventory inventory;
     protected Room currentRoom;
+    protected Random dice = new Random();
 
     public Entity(String description, String name, int hp, Room currentRoom) {
         this.description = description;
@@ -26,6 +28,19 @@ public class Entity {
     //metodo death (skill?)
     //npc drop, interact
 
+
+    public int getHp() {
+        return hp;
+    }
+
+    public int getAtk() {
+        return atk;
+    }
+
+    public int getDef() {
+        return def;
+    }
+
     public void setHp(int hp) {
         this.hp = hp;
     }
@@ -42,4 +57,36 @@ public class Entity {
         return inventory;
     }
 
+    @Override
+    public void attack(Entity e, int attackPower) {
+        int roll = dice.nextInt(1,21);
+        int dmg;
+
+        if(roll == 1){
+
+            System.out.println(name + " ha missato male");
+
+        }else if (roll < e.getDef()){
+
+            dmg = attackPower/2;
+            e.setHp(e.getHp() - dmg);
+            System.out.println(name + " ha colpito infliggendo " + dmg);
+
+        } else if (roll > e.getDef() && roll != 20) {
+            dmg = attackPower;
+            e.setHp(e.getHp() - dmg);
+            System.out.println(name + " ha colpito infliggendo " + dmg);
+        }else{
+
+            dmg = attackPower*2;
+            e.setHp(e.getHp() - dmg);
+            System.out.println(name + " ha colpito infliggendo un colpo critico di " + dmg);
+
+        }
+    }
+
+    @Override
+    public void flee() {
+
+    }
 }

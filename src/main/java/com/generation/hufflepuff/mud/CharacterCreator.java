@@ -10,6 +10,7 @@ public class CharacterCreator {
         String name = InputHandler.readInput("Che nome vuoi dare al tuo personaggio? ");
         String description = InputHandler.readInput("Inserisci una descrizione del tuo personaggio: ");
         String role = InputHandler.readInput("Di che ruolo è il tuo personaggio? ");
+
         switch (role){
             case "Paladino":
                 cons = 16;
@@ -36,7 +37,7 @@ public class CharacterCreator {
         atk = 5*str;
         def = 5*cons;
         spd = 10*dex;
-        Player player = new Player(description, name, 100, currentRoom, worldmap);
+        Player player = new Player(description, name, role,100, currentRoom, worldmap);
         player.setHp(hp);
         player.setAtk(atk);
         player.setDef(def);

@@ -26,7 +26,6 @@ public class Entity {
     //metodo death (skill?)
     //npc drop, interact
 
-
     public void setHp(int hp) {
         this.hp = hp;
     }
@@ -38,4 +37,9 @@ public class Entity {
     public void setDef(int def) {
         this.def = def;
     }
+
+    public Inventory getInventory() {
+        return inventory;
+    }
+
 }

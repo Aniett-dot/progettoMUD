@@ -36,6 +36,17 @@ public class InputHandler {
             case "INVENTORY":
                 IO.println(p.inventory.toString());
                 break;
+            case"E":
+                if (p.getStandardInventory().getITEMS_MAP().get(splitInput[1]).getFirst() instanceof Equipable ) {
+                    ((Equipable) p.getStandardInventory().getITEMS_MAP().get(splitInput[1]).getFirst()).equip(p);
+                    System.out.println("Hai equipaggiato " + splitInput[1]);
+                }else{
+                    System.out.println("Non hai potuto equipaggiare " + splitInput[1]);
+                }
+                break;
+            case"INFO":
+                System.out.println(p);
+                break;
         }
         selectPlayerAction(readInput());
     }

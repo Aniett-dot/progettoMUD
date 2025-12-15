@@ -24,7 +24,9 @@ public class WorldMap {
     public void makeRooms() {
         worldRooms.add(new Room(001, "Mercato", "Ti trovi nella piazza del mercato, è affollata e rumorosa, con un sacco di bancarelle", new Point(50, 50)));
         worldRooms.add(new Room(002, "Bottega del Fabbro", " Ti trovi nella bottega di un fabbro, piena di fuliggine e molto calda ", new Point(49, 50)));
-        worldRooms.add(new Room(003, "Foresta", "Ti trovi in mezzo ad una selva oscura", new Point(51, 50), List.of(new Weapon("Spada", "Una spada molto figa", 10, 3))));
+        worldRooms.add(new Room(003, "Foresta", "Ti trovi in mezzo ad una selva oscura", new Point(51, 50),
+                List.of(new Weapon("Spada", "Una spada molto figa", 10, 3, 100, 10),
+                        new Weapon("Mazza","Una mazza gigantesca",10,5,100,13 ))));
         worldRooms.add(new Room(004, "Castello ", "Ti trovi in castello sfarzoso e dalle mura scintillanti", new Point(50, 51)));
     }
 }

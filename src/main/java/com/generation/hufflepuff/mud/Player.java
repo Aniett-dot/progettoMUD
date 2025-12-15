@@ -7,14 +7,19 @@ public class Player extends Entity {
     protected int money;
     protected Weapon equippedWeapon;
     protected WorldMap worldMap;
-
-    public Player(String description, String name, int hp, Room currentRoom, WorldMap worldMap) {
+    protected StandardInventory standardInventory;
+    protected String role;
+    public Player(String description, String name,String role, int hp, Room currentRoom, WorldMap worldMap) {
         super(description, name, hp, currentRoom);
+        this.role=role;
         this.worldMap = worldMap;
         inventory = new StandardInventory();
-        StandardInventory standardInventory = (StandardInventory)inventory;
+        standardInventory = (StandardInventory)inventory;
         standardInventory.setMaxWeight(999);
+
     }
+
+
 
     //metodo changeRoom
     public void changeRoom(String direction) {
@@ -54,6 +59,24 @@ public class Player extends Entity {
         }
     }
 
+    @Override
+    public String toString() {
+        return "Player{" +
+                " name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", class=" + role +
+                ", cons=" + cons +
+                ", str=" + str +
+                ", dex=" + dex +
+                ", spd=" + spd +
+                ", money=" + money +
+                ", equippedWeapon=" + equippedWeapon +
+                ", hp=" + hp +
+                ", atk=" + atk +
+                ", def=" + def +
+                '}';
+    }
+
     public Room getCurrentRoom() {
         return this.currentRoom;
     }
@@ -78,4 +101,15 @@ public class Player extends Entity {
         this.spd = spd;
     }
 
+    public Weapon getEquippedWeapon() {
+        return equippedWeapon;
+    }
+
+    public void setEquippedWeapon(Weapon equippedWeapon) {
+        this.equippedWeapon = equippedWeapon;
+    }
+
+    public StandardInventory getStandardInventory() {
+        return standardInventory;
+    }
 }

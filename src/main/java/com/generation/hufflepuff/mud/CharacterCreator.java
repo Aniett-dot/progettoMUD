@@ -4,14 +4,12 @@ import java.awt.*;
 import java.util.Scanner;
 
 public class CharacterCreator {
-    public static Player createCharacter(Room currentRoom, WorldMap worldmap){
+    public static Player createCharacter(Room currentRoom, WorldMap worldmap) {
         int hp, atk, def, cons, str, dex, spd;
-
         String name = InputHandler.readInput("Che nome vuoi dare al tuo personaggio? ");
         String description = InputHandler.readInput("Inserisci una descrizione del tuo personaggio: ");
         String role = InputHandler.readInput("Di che ruolo è il tuo personaggio? ");
-
-        switch (role){
+        switch (role) {
             case "Paladino":
                 cons = 16;
                 str = 14;
@@ -33,11 +31,11 @@ public class CharacterCreator {
                 dex = 12;
                 break;
         }
-        hp = 20*cons;
-        atk = 5*str;
-        def = 5*cons;
-        spd = 10*dex;
-        Player player = new Player(description, name, role,100, currentRoom, worldmap);
+        hp = 20 * cons;
+        atk = 5 * str;
+        def = 5 * cons;
+        spd = 10 * dex;
+        Player player = new Player(description, name, role, 100, currentRoom, worldmap);
         player.setHp(hp);
         player.setAtk(atk);
         player.setDef(def);

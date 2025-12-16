@@ -3,7 +3,7 @@ package com.generation.hufflepuff.mud;
 import java.util.Optional;
 import java.util.Random;
 
-public class Entity implements Fightable{
+public class Entity implements Fightable {
     protected String name, description;
     protected int hp, atk, def;
     protected Inventory inventory;
@@ -32,9 +32,6 @@ public class Entity implements Fightable{
         }
         return inventory.addItem(oi.get());
     }
-    //metodo death (skill?)
-    //npc drop, interact
-
 
     public int getHp() {
         return hp;
@@ -66,16 +63,15 @@ public class Entity implements Fightable{
 
     @Override
     public void attack(Entity e, int attackPower) {
-        int roll = dice.nextInt(1,21);
+        int roll = dice.nextInt(1, 21);
         int dmg;
-
-        if(roll == 1){
+        if (roll == 1) {
 
             System.out.println(name + " ha missato male");
 
-        }else if (roll < e.getDef()){
+        } else if (roll < e.getDef()) {
 
-            dmg = attackPower/2;
+            dmg = attackPower / 2;
             e.setHp(e.getHp() - dmg);
             System.out.println(name + " ha colpito infliggendo " + dmg);
 
@@ -83,9 +79,9 @@ public class Entity implements Fightable{
             dmg = attackPower;
             e.setHp(e.getHp() - dmg);
             System.out.println(name + " ha colpito infliggendo " + dmg);
-        }else{
+        } else {
 
-            dmg = attackPower*2;
+            dmg = attackPower * 2;
             e.setHp(e.getHp() - dmg);
             System.out.println(name + " ha colpito infliggendo un colpo critico di " + dmg);
 

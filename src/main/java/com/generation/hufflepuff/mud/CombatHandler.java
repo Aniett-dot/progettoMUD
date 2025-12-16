@@ -7,6 +7,9 @@ public class CombatHandler {
             while (p.getHp() > 0 && e.getHp() > 0) {
                 p.attack(e, playerAttackPower);
                 Thread.sleep(1000);
+                if(e.getHp() <= 0){
+                   break;
+                }
                 e.attack(p, e.getAtk());
                 Thread.sleep(1000);
             }
@@ -14,9 +17,17 @@ public class CombatHandler {
             while (p.getHp() > 0 && e.getHp() > 0) {
                 e.attack(p, e.getAtk());
                 Thread.sleep(1000);
+                if (p.getHp() <= 0) {
+                    break;
+                }
                 p.attack(e, playerAttackPower);
                 Thread.sleep(1000);
             }
+        }
+        if (e.getHp() <= 0){
+            System.out.println("Hai sconfitto "+e.getName());
+        } else{
+            System.out.println("Sei stato sconfitto!! da "+e.getName());
         }
     }
 }

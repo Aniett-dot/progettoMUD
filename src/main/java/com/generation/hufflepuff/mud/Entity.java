@@ -10,7 +10,7 @@ public abstract class Entity implements Fightable{
     protected Room currentRoom;
     protected Random dice = new Random();
 
-    public Entity(String description, String name, int hp, Room currentRoom) {
+    public Entity(String name, String description, int hp, Room currentRoom) {
         this.description = description;
         this.name = name;
         this.hp = hp;
@@ -18,7 +18,7 @@ public abstract class Entity implements Fightable{
         this.currentRoom = currentRoom;
     }
 
-    public Entity(String description, String name, int hp) {
+    public Entity(String name, String description, int hp) {
         this.description = description;
         this.name = name;
         this.hp = hp;
@@ -31,6 +31,14 @@ public abstract class Entity implements Fightable{
             return false;
         }
         return inventory.addItem(oi.get());
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public int getHp() {
@@ -92,5 +100,11 @@ public abstract class Entity implements Fightable{
     @Override
     public void flee() {
 
+    }
+
+    @Override
+    public String toString() {
+        return "Ti trovi nella stanza con: " +name+ "\n"+
+                "Descrizione: " +description;
     }
 }

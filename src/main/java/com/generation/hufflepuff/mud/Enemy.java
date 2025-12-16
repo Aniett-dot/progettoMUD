@@ -6,15 +6,15 @@ public class Enemy extends Entity {
     private int spd;
     private final Random DICE = new Random();
 
-    public Enemy(String description, String name, int hp, Room currentRoom, int atk, int def, int spd) {
-        super(description, name, hp, currentRoom);
+    public Enemy(String name, String description, int hp, Room currentRoom, int atk, int def, int spd) {
+        super(name, description, hp, currentRoom);
         this.atk = atk;
         this.def = def;
         this.spd = spd;
     }
 
-    public Enemy(String description, String name, int hp, int atk, int def, int spd) {
-        super(description, name, hp);
+    public Enemy(String name, String description, int hp, int atk, int def, int spd) {
+        super(name, description, hp);
         this.atk = atk;
         this.def = def;
         this.spd = spd;

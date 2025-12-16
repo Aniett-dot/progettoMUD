@@ -1,5 +1,6 @@
 package com.generation.hufflepuff.mud;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class InputHandler {
@@ -47,6 +48,22 @@ public class InputHandler {
             case "INFO":
                 System.out.println(p);
                 break;
+            case "A":
+                List<Entity> entities = p.getCurrentRoom().getRoomEntities();
+
+                int index = -1;
+                for (int i = 0; i < entities.size(); i++) {
+                    if (entities.get(i).getName().equalsIgnoreCase(splitInput[1])) {
+                        index = i;
+                        break;
+                    }
+                }
+
+                if (index != -1 && entities.get(index) instanceof Enemy enemy) {
+                    CombatHandler.fight(p, enemy);
+                } else {
+                    System.out.println("Nessun nemico con quel nome nella stanza.");
+                }
         }
         selectPlayerAction(readInput());
     }

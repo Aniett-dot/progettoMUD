@@ -10,13 +10,14 @@ public class Player extends Entity {
     protected StandardInventory standardInventory;
     protected String role;
 
-    public Player(String description, String name, String role, int hp, Room currentRoom, WorldMap worldMap) {
-        super(description, name, hp, currentRoom);
+    public Player(String name, String description, String role, int hp, Room currentRoom, WorldMap worldMap, Weapon equippedWeapon) {
+        super(name, description, hp, currentRoom);
         this.role = role;
         this.worldMap = worldMap;
         inventory = new StandardInventory();
         standardInventory = (StandardInventory) inventory;
         standardInventory.setMaxWeight(999);
+        this.equippedWeapon= equippedWeapon;
     }
 
     public void changeRoom(String direction) throws InterruptedException {

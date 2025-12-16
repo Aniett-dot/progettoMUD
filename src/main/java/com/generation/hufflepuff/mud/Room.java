@@ -16,6 +16,11 @@ public class Room {
 
     public void enterRoom(Player p) throws InterruptedException {
         System.out.println(this.description);
+        if(!roomEntities.isEmpty()){
+            for(Entity e : roomEntities){
+                System.out.println(e);
+            }
+        }
         if (!inventory.getITEMS_MAP().isEmpty()) {
             IO.println(inventory.toString());
         }
@@ -76,5 +81,13 @@ public class Room {
 
     public Point getCoordinates() {
         return coordinates;
+    }
+
+    public ArrayList<Entity> getRoomEntities() {
+        return roomEntities;
+    }
+
+    public void setRoomEntities(ArrayList<Entity> roomEntities) {
+        this.roomEntities = roomEntities;
     }
 }

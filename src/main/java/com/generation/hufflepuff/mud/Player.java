@@ -48,9 +48,9 @@ public class Player extends Entity {
     }
 
     public void tryMovingToCoordinates(int x, int y) throws InterruptedException {
-        Point northCoordinates = findNewCoordinates(x, y);
-        if (worldMap.roomsMap.containsKey(northCoordinates)) {
-            currentRoom = worldMap.roomsMap.get(northCoordinates);
+        Point coordinates = findNewCoordinates(x, y);
+        if (worldMap.roomsMap.containsKey(coordinates)) {
+            currentRoom = worldMap.roomsMap.get(coordinates);
             currentRoom.enterRoom(this);
             InputHandler.selectPlayerAction(InputHandler.readInput());
         } else {

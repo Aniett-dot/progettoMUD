@@ -3,7 +3,7 @@ package com.generation.hufflepuff.mud;
 import java.util.Optional;
 import java.util.Random;
 
-public class Entity implements Fightable{
+public abstract class Entity implements Fightable{
     protected String name, description;
     protected int hp, atk, def;
     protected Inventory inventory;

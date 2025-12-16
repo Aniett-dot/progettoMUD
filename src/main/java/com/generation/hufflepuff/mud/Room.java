@@ -58,9 +58,6 @@ public class Room {
         return this.inventory.removeItem(name);
     }
 
-    public Room() {
-    }
-
     public int getId() {
         return id;
     }

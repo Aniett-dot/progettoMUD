@@ -32,9 +32,6 @@ public abstract class Entity implements Fightable{
         }
         return inventory.addItem(oi.get());
     }
-    //metodo death (skill?)
-    //npc drop, interact
-
 
     public int getHp() {
         return hp;

@@ -2,7 +2,6 @@ package com.generation.hufflepuff.mud;
 
 public class Item {
     protected String name, description;
-    //consumabili, equipaggiamento
     protected int moneyValue;
     protected int weight;
 
@@ -25,5 +24,4 @@ public class Item {
     public int getWeight() {
         return weight;
     }
-    //metodo drop, take
 }

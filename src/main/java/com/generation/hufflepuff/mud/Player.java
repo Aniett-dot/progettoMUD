@@ -9,26 +9,23 @@ public class Player extends Entity {
     protected WorldMap worldMap;
     protected StandardInventory standardInventory;
     protected String role;
-    public Player(String description, String name,String role, int hp, Room currentRoom, WorldMap worldMap) {
+
+    public Player(String description, String name, String role, int hp, Room currentRoom, WorldMap worldMap) {
         super(description, name, hp, currentRoom);
-        this.role=role;
+        this.role = role;
         this.worldMap = worldMap;
         inventory = new StandardInventory();
-        standardInventory = (StandardInventory)inventory;
+        standardInventory = (StandardInventory) inventory;
         standardInventory.setMaxWeight(999);
-
     }
 
-
-
-    //metodo changeRoom
     public void changeRoom(String direction) throws InterruptedException {
         switch (direction) {
             case "NORTH":
                 tryMovingToCoordinates(0, 1);
                 break;
             case "SOUTH":
-                tryMovingToCoordinates(0,-1);
+                tryMovingToCoordinates(0, -1);
                 break;
             case "EAST":
                 tryMovingToCoordinates(1, 0);

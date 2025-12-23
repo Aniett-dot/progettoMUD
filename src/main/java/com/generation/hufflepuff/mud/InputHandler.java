@@ -35,6 +35,7 @@ public class InputHandler {
                 }
                 break;
             case "INVENTORY":
+                System.out.println("Il tuo inventario contiene: ");
                 IO.println(p.inventory.toString());
                 break;
             case "E":
@@ -64,6 +65,21 @@ public class InputHandler {
                     entities.remove(enemy);
                 } else {
                     System.out.println("Nessun nemico con quel nome nella stanza.");
+                }
+                break;
+            case "D":
+                if (p.getStandardInventory().getITEMS_MAP().containsKey(splitInput[1])){
+                    if (p.getStandardInventory().transfer(p.getCurrentRoom().inventory,p.getStandardInventory().getITEMS_MAP().get(splitInput[1]).getFirst())){
+                        if (p.equippedWeapon.equals(p.getStandardInventory().getITEMS_MAP().get(splitInput[1]).getFirst())){
+                            p.equippedWeapon=new Weapon("Pugni"," I tuoi pugni",0, 0,1000000, 0);
+                        }
+                        p.getStandardInventory().getITEMS_MAP().remove(splitInput[1]);
+                        System.out.println("Hai droppato: "+splitInput[1]);
+                    }
+
+                    else {
+                        System.out.println("La stanza non puo' contenere piu' oggetti"); //raggiunto peso massimo(probabilmente)
+                    }
                 }
         }
         selectPlayerAction(readInput());

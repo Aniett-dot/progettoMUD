@@ -37,7 +37,7 @@ public class StandardInventory implements Inventory {
     }
 
     public String toString() {
-        StringBuilder text = new StringBuilder("Il tuo inventario contiene: \n");
+        StringBuilder text = new StringBuilder("");
         for (var entry : ITEMS_MAP.entrySet()) {
             String name = entry.getKey();
             var its = entry.getValue();
@@ -45,21 +45,7 @@ public class StandardInventory implements Inventory {
             for (int i = 0; i < its.size(); i++) {
                 weight += its.get(i).getWeight();
             }
-            text.append(String.format("%d %s per un peso totale di: %.2f%n\n", its.size(), name, weight));
-        }
-        return text.toString();
-    }
-
-    public String toStringRoom() {
-        StringBuilder text = new StringBuilder("Nella stanza trovi: \n");
-        for (var entry : ITEMS_MAP.entrySet()) {
-            String name = entry.getKey();
-            var its = entry.getValue();
-            double weight = 0;
-            for (int i = 0; i < its.size(); i++) {
-                weight += its.get(i).getWeight();
-            }
-            text.append(String.format("%d %s per un peso totale di: %.2f%n\n", its.size(), name, weight));
+            text.append(String.format("%d %s per un peso totale di: %.2f%n", its.size(), name, weight));
         }
         return text.toString();
     }
@@ -77,6 +63,16 @@ public class StandardInventory implements Inventory {
         this.ITEMS_MAP.clear();
         return true;
     }
+
+    public boolean transfer(StandardInventory target, Item item) {
+        if (this.weight + target.weight > target.maxWeight) {
+            return false;
+        }
+        target.addItem(item);
+        return true;
+    }
+
+
 
     public Map<String, List<Item>> getITEMS_MAP() {
         return ITEMS_MAP;

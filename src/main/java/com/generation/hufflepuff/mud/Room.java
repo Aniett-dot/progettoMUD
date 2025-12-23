@@ -22,7 +22,8 @@ public class Room {
             }
         }
         if (!inventory.getITEMS_MAP().isEmpty()) {
-            IO.println(inventory.toStringRoom());
+            System.out.println("Nella stanza trovi: ");
+            IO.println(inventory.toString());
         }
         if (shouldFight) {
             var roomEnemies=roomEntities.stream()

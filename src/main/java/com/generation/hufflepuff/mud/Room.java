@@ -22,10 +22,16 @@ public class Room {
             }
         }
         if (!inventory.getITEMS_MAP().isEmpty()) {
-            IO.println(inventory.toString());
+            IO.println(inventory.toStringRoom());
         }
         if (shouldFight) {
-            CombatHandler.fight(p, (Enemy) roomEntities.getFirst());
+            var roomEnemies=roomEntities.stream()
+                            .filter(entity -> entity instanceof Enemy).toList();
+            for(Entity e: roomEnemies){
+                CombatHandler.fight(p, (Enemy) e);
+                roomEntities.remove(e);
+            }
+
         }
     }
 

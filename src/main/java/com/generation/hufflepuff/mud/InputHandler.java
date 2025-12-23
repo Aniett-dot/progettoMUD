@@ -61,6 +61,7 @@ public class InputHandler {
 
                 if (index != -1 && entities.get(index) instanceof Enemy enemy) {
                     CombatHandler.fight(p, enemy);
+                    entities.remove(enemy);
                 } else {
                     System.out.println("Nessun nemico con quel nome nella stanza.");
                 }

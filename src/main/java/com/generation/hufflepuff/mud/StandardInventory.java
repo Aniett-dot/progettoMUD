@@ -50,6 +50,20 @@ public class StandardInventory implements Inventory {
         return text.toString();
     }
 
+    public String toStringRoom() {
+        StringBuilder text = new StringBuilder("Nella stanza trovi: \n");
+        for (var entry : ITEMS_MAP.entrySet()) {
+            String name = entry.getKey();
+            var its = entry.getValue();
+            double weight = 0;
+            for (int i = 0; i < its.size(); i++) {
+                weight += its.get(i).getWeight();
+            }
+            text.append(String.format("%d %s per un peso totale di: %.2f%n\n", its.size(), name, weight));
+        }
+        return text.toString();
+    }
+
     @Override
     public boolean transfer(StandardInventory target) {
         if (this.weight + target.weight > target.maxWeight) {

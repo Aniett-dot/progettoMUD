@@ -8,4 +8,6 @@ public interface Inventory {
     Optional<Item> removeItem(String name);
 
     boolean transfer(StandardInventory target);
+
+    Item getItemFromName(String name);
 }

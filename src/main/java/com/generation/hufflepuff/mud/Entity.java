@@ -76,23 +76,23 @@ public abstract class Entity implements Fightable{
 
         if(roll == 1){
 
-            System.out.println(name + " ha missato male");
+            System.out.println("\u001B[31m"+name+ "\u001B[0m" + " ha missato male");
 
         }else if (roll < e.getDef()){
 
             dmg = attackPower/2;
             e.setHp(e.getHp() - dmg);
-            System.out.println(name + " ha colpito infliggendo " + dmg);
+            System.out.println("\u001B[31m"+name+ "\u001B[0m" + " ha colpito infliggendo " + dmg);
 
         } else if (roll > e.getDef() && roll != 20) {
             dmg = attackPower;
             e.setHp(e.getHp() - dmg);
-            System.out.println(name + " ha colpito infliggendo " + dmg);
+            System.out.println("\u001B[31m"+name+ "\u001B[0m" + " ha colpito infliggendo " + dmg);
         }else{
 
             dmg = attackPower*2;
             e.setHp(e.getHp() - dmg);
-            System.out.println(name + " ha colpito infliggendo un colpo critico di " + dmg);
+            System.out.println("\u001B[31m"+name+ "\u001B[0m" + " ha colpito infliggendo un colpo critico di " + dmg);
 
         }
     }

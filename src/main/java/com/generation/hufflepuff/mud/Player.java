@@ -59,20 +59,19 @@ public class Player extends Entity {
 
     @Override
     public String toString() {
-        return "Player{" +
-                " name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", class=" + role +
-                ", cons=" + cons +
-                ", str=" + str +
-                ", dex=" + dex +
-                ", spd=" + spd +
-                ", money=" + money +
-                ", equippedWeapon=" + equippedWeapon +
-                ", hp=" + hp +
-                ", atk=" + atk +
-                ", def=" + def +
-                '}';
+        return  "name = " + name +
+                ", description = " + description +
+                ", class = " + role +
+                ", cons = " + cons +
+                ", str = " + str +
+                ", dex = " + dex +
+                ", spd = " + spd +
+                ", money = " + money +
+                ", equippedWeapon = " + equippedWeapon +
+                ", weaponDurability = " + equippedWeapon.getDurability() +
+                ", hp = " + hp +
+                ", atk = " + (atk+equippedWeapon.getDamage()) +
+                ", def = " + def;
     }
 
     public Room getCurrentRoom() {
@@ -109,6 +108,10 @@ public class Player extends Entity {
 
     public StandardInventory getStandardInventory() {
         return standardInventory;
+    }
+
+    public Item getItemFromInventory(String name){
+        return standardInventory.getItemFromName(name);
     }
 
     public int getSpd() {

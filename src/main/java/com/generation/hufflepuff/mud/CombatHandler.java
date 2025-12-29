@@ -6,6 +6,7 @@ public class CombatHandler {
         if (p.getSpd() >= e.getSpd()) {
             while (p.getHp() > 0 && e.getHp() > 0) {
                 p.attack(e, playerAttackPower);
+                p.equippedWeapon.setDurability(p.equippedWeapon.getDurability()-1);
                 Thread.sleep(1000);
                 if(e.getHp() <= 0){
                    break;
@@ -21,6 +22,7 @@ public class CombatHandler {
                     break;
                 }
                 p.attack(e, playerAttackPower);
+                p.equippedWeapon.setDurability(p.equippedWeapon.getDurability()-1);
                 Thread.sleep(1000);
             }
         }

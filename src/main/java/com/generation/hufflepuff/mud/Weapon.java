@@ -10,6 +10,14 @@ public class Weapon extends Item implements Equipable {
         this.damage = damage;
     }
 
+    public int getDurability() {
+        return durability;
+    }
+
+    public void setDurability(int durability) {
+        this.durability = durability;
+    }
+
     public int getDamage() {
         return damage;
     }

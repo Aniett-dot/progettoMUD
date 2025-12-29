@@ -16,6 +16,4 @@ public interface EnemyBuilder {
         }
         return new Enemy("Assassino","Ha una lama celata e delle nike, guarda quanto e' fresco",90,15,8,200);
     }
-
-
 }

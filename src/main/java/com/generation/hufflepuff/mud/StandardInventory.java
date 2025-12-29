@@ -72,6 +72,10 @@ public class StandardInventory implements Inventory {
         return true;
     }
 
+    public Item getItemFromName(String name){
+        return getITEMS_MAP().get(name).getFirst();
+    }
+
 
 
     public Map<String, List<Item>> getITEMS_MAP() {
